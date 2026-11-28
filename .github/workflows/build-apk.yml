@@ -1,0 +1,59 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Test and build release APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Unit tests (SQLite, CSV, JSON, PDF)
+        run: flutter test --exclude-tags screenshots
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Rename APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk masrofi.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: masrofi-apk
+          path: masrofi.apk
+          if-no-files-found: error
+
+      - name: Publish to GitHub Release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: مصروفي - latest build
+          body: |
+            Automated release build of Masrofi (مصروفي), an offline expense tracker (Flutter + SQLite).
+
+            - Commit: ${{ github.sha }}
+            - Install `masrofi.apk` on Android 7.0+.
+          files: masrofi.apk
+          make_latest: true
