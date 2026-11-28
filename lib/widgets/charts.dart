@@ -113,12 +113,14 @@ class BarChart extends StatelessWidget {
   }
 }
 
+/// Axis maximum so that three equal steps are round numbers (1, 2 or 5 x 10^k).
 double niceMax(double v) {
-  if (v <= 0) return 100;
-  final exp = math.pow(10, (math.log(v) / math.ln10).floor()).toDouble();
-  final f = v / exp;
-  final nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 3 ? 3 : f <= 4 ? 4 : f <= 6 ? 6 : f <= 8 ? 8 : 10;
-  return nf * exp;
+  if (v <= 0) return 3;
+  final raw = v / 3;
+  final exp = math.pow(10, (math.log(raw) / math.ln10).floor()).toDouble();
+  final f = raw / exp;
+  final nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10;
+  return nf * exp * 3;
 }
 
 class _BarPainter extends CustomPainter {

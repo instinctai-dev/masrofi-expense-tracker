@@ -86,9 +86,10 @@ class BudgetScreen extends StatelessWidget {
                             const SizedBox(height: 10),
                             Row(
                               children: [
-                                Text('المصروف ${app.money(d.spent)}',
-                                    style: TextStyle(fontSize: 12, color: ac.muted)),
-                                const Spacer(),
+                                Expanded(
+                                  child: Text('المصروف ${app.money(d.spent)}',
+                                      style: TextStyle(fontSize: 12, color: ac.muted)),
+                                ),
                                 Text(
                                     over
                                         ? 'تجاوز بـ ${app.money(d.spent - d.budget)}'
@@ -145,7 +146,7 @@ class _AllocRow extends StatelessWidget {
     final ac = context.ac;
     final alloc = (budget * c.category.budgetPercent / 100).round();
     final ratio = alloc == 0 ? (c.total > 0 ? 1.0 : 0.0) : (c.total / alloc).clamp(0.0, 1.0);
-    final over = alloc > 0 && c.total > alloc;
+    final over = budget > 0 && c.total > alloc;
     return AppCard(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
       child: Column(
@@ -182,7 +183,10 @@ class _AllocRow extends StatelessWidget {
           const SizedBox(height: 4),
           Row(
             children: [
-              Text('المصروف ${moneyOf(c.total)}', style: TextStyle(fontSize: 11, color: over ? kRed : ac.muted)),
+              Expanded(
+                child: Text('المصروف ${moneyOf(c.total)}',
+                    style: TextStyle(fontSize: 11, color: over ? kRed : ac.muted)),
+              ),
             ],
           ),
         ],

@@ -71,6 +71,7 @@ ThemeData buildTheme(Brightness b) {
     useMaterial3: true,
     brightness: b,
     fontFamily: kFont,
+    fontFamilyFallback: const ['NotoSans'],
     colorScheme: scheme,
     scaffoldBackgroundColor: ac.bg,
     extensions: [ac],
